@@ -1,0 +1,34 @@
+# Byte-compiled / cache
+*.py[cod]
+*$py.class
+__pycache__/
+*.pyo
+*.pyd
+*.pyc
+
+# Virtual environment
+.venv/
+venv/
+.env
+.env/
+.env.*
+
+# VS Code settings
+.vscode/*
+*.code-workspace
+.vscode/
+.idea/
+*.swp
+
+# macOS metadata
+.DS_Store
+
+# coverage and reports
+coverage/
+reports/
+
+# Builds
+build/
+dist/
+*.egg-info/
+*_cache

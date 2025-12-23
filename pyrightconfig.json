@@ -1,0 +1,14 @@
+// This configuration is used by pyright or VSCode extension Pylance to give you typechecking support. 
+{
+  "typeCheckingMode": "strict",
+  "ignore": [
+    "**/logging_config.py",
+    "**/tests",
+  ],
+  "reportMissingImports": true,
+  "reportUnusedFunction": "information",
+  "reportUnusedImport": "information",
+  "reportUnusedVariable": "information",
+  "reportUnusedClass": "information",
+  "reportPrivateUsage": true
+}

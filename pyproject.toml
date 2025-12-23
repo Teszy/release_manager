@@ -1,0 +1,67 @@
+[project]
+name = "release-manager"
+version = "0.1.0"
+description = "Automates GitHub release creation and Jira version management"
+authors = [
+  { name = "Balázs Teszár", email = "balazs-miklos.teszar@t-systems.com" },
+]
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["requests", "python-dotenv", "packaging"]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "pytest-mock",
+  "pytest-cov",
+  "pytest-rich",
+  "requests-mock",
+  "black",
+  "ruff",
+  "pyright",
+  "twine",
+  "build"
+]
+
+[project.scripts]
+release = "release_manager.cli:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+exclude = ["tests"]
+
+[tool.black]
+line-length = 150
+target-version = ["py39"]
+
+[tool.ruff]
+line-length = 150
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"] # errors, pyflakes, warnings, imports
+exclude = [".venv", ".git", "__pycache__", "docs", "build", "dist", ".vscode"]
+
+[tool.pytest.ini_options]
+addopts = "--rich -v --tb=short --maxfail=3 --log-cli-level=INFO"
+python_files = ["test_*.py"]
+
+[tool.coverage.run]
+data_file = "coverage/.coverage"
+omit = [
+  "tests/*",
+  "config/*",
+  "core/exceptions.py",
+  "core/context.py",
+  "api/types.py",
+  "__*__.py",
+]
+
+[tool.coverage.report]
+exclude_lines = ['if __name__ == .__main__.:', 'pragma: no cover']
+
+[tool.coverage.xml]
+output = "coverage/coverage.xml"
